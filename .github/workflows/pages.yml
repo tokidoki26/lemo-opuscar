@@ -41,7 +41,7 @@ jobs:
       - name: films
         run: |
           mkdir -p _site/films
-          gh release download web --repo "$GITHUB_REPOSITORY" --dir _site/films \
+          gh release download web --repo lemomo-ai/lemo-opuscar --dir _site/films \
             --pattern opuscar98.mp4 --pattern "stars*.mp4" --pattern my-style-material-grid.mp4
           cd _site/films
           for f in opuscar98 stars300 stars800 stars2000 stars3000 stars6000 stars20000 my-style-material-grid; do
@@ -51,9 +51,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: media
         run: |
-          gh release view site-media --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || {
+          gh release view site-media --repo lemomo-ai/lemo-opuscar > /dev/null 2>&1 || {
             echo "::error::no \"site-media\" release: create it and upload the media first (sh tools/site_media.sh --upload; MAINTAINING.md, The site)"; exit 1; }
-          gh release download site-media --repo "$GITHUB_REPOSITORY" --pattern site-media.tar --dir .
+          gh release download site-media --repo lemomo-ai/lemo-opuscar --pattern site-media.tar --dir .
           mkdir -p _media && tar -xf site-media.tar -C _media && rm site-media.tar
         env:
           GH_TOKEN: ${{ github.token }}
